@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 428" role="img" aria-labelledby="heading details"><title id="heading">同一個結算功能，責任分清楚了</title><desc id="details">公開 JavaScript 範例｜方塊為責任示意，面積不代表行數</desc>
+<rect width="960" height="428" rx="24" fill="#eef4f7"/>
+<g font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif">
+<text x="34" y="51" font-size="31" font-weight="700" fill="#14263b">同一個結算功能，責任分清楚了</text>
+<text x="35" y="79" font-size="16" fill="#465569">公開 JavaScript 範例｜方塊為責任示意，面積不代表行數</text><rect x="35" y="104" width="432" height="267" rx="15" fill="#ffffff" stroke="#c2cfe0"/>
+<text x="53" y="136" font-size="17" font-weight="700" fill="#3d536e">重構前</text>
+<text x="53" y="176" font-size="30" font-weight="700" fill="#14263b">入口 29 行</text>
+<text x="53" y="207" font-size="16" fill="#465569">這一段實作共 29 行</text><rect x="53" y="224" width="396" height="34" rx="7" fill="#e8eef6"/><text x="65" y="247" font-size="16" fill="#334862">同一函式處理：輸入判定、彙總、結果輸出</text><rect x="493" y="104" width="432" height="267" rx="15" fill="#ffffff" stroke="#8bbdb4"/>
+<text x="511" y="136" font-size="17" font-weight="700" fill="#087064">重構後</text>
+<text x="511" y="176" font-size="30" font-weight="700" fill="#14263b">入口 9 行</text>
+<text x="511" y="207" font-size="16" fill="#465569">含輔助函式，這一段實作共 23 行</text><rect x="511" y="224" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="247" font-size="16" fill="#11594f">summarize：流程入口</text><rect x="511" y="267" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="290" font-size="16" fill="#11594f">readEntry：讀取與判定輸入</text><rect x="511" y="310" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="333" font-size="16" fill="#11594f">accumulate：更新分組統計</text><text x="35" y="403" font-size="15" fill="#465569">7,381 組同輸入比較一致；另檢查錯誤與邊界行為。</text></g></svg>

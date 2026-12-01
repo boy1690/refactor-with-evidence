@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 428" role="img" aria-labelledby="heading details"><title id="heading">入口變短，不等於整包變小</title><desc id="details">真實案例｜去識別排版模組；方塊為責任示意，面積不代表行數</desc>
+<rect width="960" height="428" rx="24" fill="#eef4f7"/>
+<g font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif">
+<text x="34" y="51" font-size="31" font-weight="700" fill="#14263b">入口變短，不等於整包變小</text>
+<text x="35" y="79" font-size="16" fill="#465569">真實案例｜去識別排版模組；方塊為責任示意，面積不代表行數</text><rect x="35" y="104" width="432" height="267" rx="15" fill="#ffffff" stroke="#c2cfe0"/>
+<text x="53" y="136" font-size="17" font-weight="700" fill="#3d536e">重構前</text>
+<text x="53" y="176" font-size="30" font-weight="700" fill="#14263b">入口 1,097 行</text>
+<text x="53" y="207" font-size="16" fill="#465569">同一檔案內混合多個責任</text><rect x="53" y="224" width="396" height="34" rx="7" fill="#e8eef6"/><text x="65" y="247" font-size="16" fill="#334862">資料整理、排版、後處理</text><rect x="493" y="104" width="432" height="267" rx="15" fill="#ffffff" stroke="#8bbdb4"/>
+<text x="511" y="136" font-size="17" font-weight="700" fill="#087064">重構後</text>
+<text x="511" y="176" font-size="30" font-weight="700" fill="#14263b">入口 60 行</text>
+<text x="511" y="207" font-size="16" fill="#465569">這組實作合計 1,263 行；不是總量減少</text><rect x="511" y="224" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="247" font-size="16" fill="#11594f">資料整理：準備排版輸入</text><rect x="511" y="267" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="290" font-size="16" fill="#11594f">排版：算出相對位置</text><rect x="511" y="310" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="333" font-size="16" fill="#11594f">後處理：整理輸出</text><text x="35" y="403" font-size="15" fill="#465569">入口行數與模組組合總行數分開計；未重跑歷史版本的完整回歸。</text></g></svg>
