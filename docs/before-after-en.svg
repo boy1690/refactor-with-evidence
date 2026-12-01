@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 428" role="img" aria-labelledby="heading details"><title id="heading">Same behavior, clearer responsibilities</title><desc id="details">Runnable JavaScript example | Boxes show responsibilities, not line-count scale</desc>
+<rect width="960" height="428" rx="24" fill="#eef4f7"/>
+<g font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif">
+<text x="34" y="51" font-size="31" font-weight="700" fill="#14263b">Same behavior, clearer responsibilities</text>
+<text x="35" y="79" font-size="16" fill="#465569">Runnable JavaScript example | Boxes show responsibilities, not line-count scale</text><rect x="35" y="104" width="432" height="267" rx="15" fill="#ffffff" stroke="#c2cfe0"/>
+<text x="53" y="136" font-size="17" font-weight="700" fill="#3d536e">Before</text>
+<text x="53" y="176" font-size="30" font-weight="700" fill="#14263b">29-line entry point</text>
+<text x="53" y="207" font-size="16" fill="#465569">29 lines of implementation</text><rect x="53" y="224" width="396" height="34" rx="7" fill="#e8eef6"/><text x="65" y="247" font-size="16" fill="#334862">One function validates, aggregates, and returns</text><rect x="493" y="104" width="432" height="267" rx="15" fill="#ffffff" stroke="#8bbdb4"/>
+<text x="511" y="136" font-size="17" font-weight="700" fill="#087064">After</text>
+<text x="511" y="176" font-size="30" font-weight="700" fill="#14263b">9-line entry point</text>
+<text x="511" y="207" font-size="16" fill="#465569">23 lines of implementation, including helpers</text><rect x="511" y="224" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="247" font-size="16" fill="#11594f">summarize: coordinate the flow</text><rect x="511" y="267" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="290" font-size="16" fill="#11594f">readEntry: validate input</text><rect x="511" y="310" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="333" font-size="16" fill="#11594f">accumulate: update group totals</text><text x="35" y="403" font-size="15" fill="#465569">7,381 inputs matched; errors and boundary cases checked separately.</text></g></svg>

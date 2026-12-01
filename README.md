@@ -1,38 +1,49 @@
-# Refactor with Evidence｜用證據重構
+# Refactor with Evidence
 
-**下一個維護的人找得到、改得動、驗得出來。**
+An Agent Skill for making tangled code easier to maintain without intentionally changing what it does. **Make the next change easier to find, make, and verify.**
 
-把程式整理成一個好讀的入口與各自有責任的函式。可先只做分析，確認範圍後再拆。不把「入口縮短」、「總行數減少」和「行為不變」混成同一件事。
+1. Find one responsibility worth extracting.
+2. Record the behavior that must stay the same and run a baseline.
+3. Refactor in a small step; compare the same tests, inputs, and observable effects.
+4. Report entry-point size and total implementation size separately. A shorter entry point does not necessarily mean less code overall.
 
-![重構前後示意：單一入口混合輸入判定與彙總，重構後入口呼叫兩個獨立責任](docs/before-after.svg)
+![Before and after: one mixed function becomes a small entry point with named helpers](docs/before-after-en.svg)
 
-## 30 秒試跑
+## Try the example
 
-已備有 Node.js 20 以上時，從本資料夾執行：
+From the repository root, with Node.js 20 or later:
 
 ```sh
 node examples/order-summary/verify.mjs
 ```
 
-這是可公開的自製範例，無套件依賴、不連網。共同檢查項目包含：首次出現順序、分大小寫、空白鍵略過、零／負值、錯誤和輸入未修改。比對的案例數由指令輸出，不代表所有 JavaScript 行為已證明等價。檢查時不使用私人專案。
+The example has no package dependencies and makes no network requests. The entry point goes from **29 to 9 lines**, and total implementation size from **29 to 23 lines**. Before and after match on **7,381 inputs**. Separate checks cover error behavior, ordering, and boundary cases. These checks are evidence for the stated scope, not proof for all JavaScript inputs.
 
-## 真實案例
+## Install the Skill
 
-一個排版入口從 1,097 行縮到 60 行；拆開後實作合計 1,263 行，並不是整組程式碼減量。[看去識別前後對照圖](docs/real-case.svg)。
+Copy the entire `refactor-with-evidence/` folder into the appropriate location. The same [SKILL.md](refactor-with-evidence/SKILL.md) works without platform-specific edits.
 
-## 同一份 Skill，分不同方式載入
-
-複製整個 `refactor-with-evidence/` 目錄，保留資料夾名稱，不需改寫 SKILL.md：
-
-| Agent | 放在哪裡或怎麼用 |
+| Agent | Project location and invocation |
 | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) | 專案的 `.agents/skills/`；在對話指定 `$refactor-with-evidence`。 |
-| [Claude Code](https://code.claude.com/docs/en/skills) | 專案的 `.claude/skills/`；可輸入 `/refactor-with-evidence`。 |
-| [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) | 專案的 `.agents/skills/`；確認專案來源可信並依 Pi 提示允許載入後，可輸入 `/skill:refactor-with-evidence`。 |
-| 其他 Agent | 有 [Agent Skills](https://agentskills.io/specification) 就依平台文件載入；沒有自動載入時，附上或打開 SKILL.md，請 Agent 依文件工作。能否讀寫、跑測試仍看平台和權限。 |
+| [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) | `.agents/skills/`; select or mention `$refactor-with-evidence`. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/`; invoke `/refactor-with-evidence`. |
+| [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) | `.agents/skills/`; review and trust the project, then invoke `/skill:refactor-with-evidence`. |
+| Other agents | Follow the client's [Agent Skills](https://agentskills.io/specification) instructions, or give it the Skill file directly. File edits and test runs still depend on client permissions. |
 
-第一句可以用：「請讀這個 Skill，先唯讀分析我指定的檔案。指出一個值得拆的責任、哪些行為不能變，以及你會怎麼測。先不要改。」
+Starter prompt: “Use this Skill to analyze the file I select. Identify one responsibility worth extracting, what behavior must stay the same, and how you would test it. Do not edit yet.”
 
-**適用範圍：** 流程不綁程式語言；包內已跑的示範是 JavaScript。沒有打包矩形樹圖工具，也沒有宣稱支援 Python、C++、Rust 等函式的自動解析。
+## Real case
 
-[三個客戶端的載入驗證](docs/verification.md)。授權：[MIT](LICENSE)。
+In one layout module, the entry point went from **1,097 to 60 lines**, while the resulting implementation totaled **1,263 lines**. The improvement was clearer ownership of input preparation, layout, and post-processing, not a reduction in total code. [See the anonymized before-and-after diagram](docs/real-case-en.svg).
+
+## Scope and verification
+
+The workflow is language-independent. The runnable example is JavaScript. This repository does not include a treemap tool or claim automatic function parsing for other languages. [See the client discovery and example checks](docs/verification.md).
+
+## 繁中摘要
+
+這是一份不綁特定 Agent 的重構 Skill。先找出值得拆的責任、寫下不可改變的行為，再小步修改並用同一批輸入驗證。**入口變短、總行數減少、原行為不變，是三件不同的事。**
+
+Codex 和 Pi 放 `.agents/skills/`，Claude Code 放 `.claude/skills/`。都用同一份 `SKILL.md`；只想要建議時，請先下「只分析，不改檔」。[中文範例圖](docs/before-after.svg)｜[中文真實案例圖](docs/real-case.svg)
+
+License: [MIT](LICENSE).

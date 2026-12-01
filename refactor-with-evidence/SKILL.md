@@ -4,24 +4,28 @@ description: Analyze or refactor tangled code without intentionally changing obs
 license: MIT
 ---
 
-# 用證據重構
+# Refactor with Evidence
 
-將「找出值得拆的地方」與「動手拆」分開。行數只用來找候選；交付標準是下一次修改更好定位，而且既有行為有證據可核對。
+Separate deciding what to refactor from doing the work. Line counts help identify candidates; the goal is to make the next change easier to locate and verify.
 
-## 1. 先分析
+## 1. Analyze first
 
-- 使用者只要盤點或建議，就不改檔。已要求重構才實作；不擴及安裝、部署、推送或其他未授權操作。
-- 從最大的候選開始看，不必先拆最大。找出一個真實的後續修改情境，問「現在要改哪些地方？拆完可不可以只改一個責任？」如果兩段總是一起改，先留在一起。樹圖可選；無樹圖時沿入口、呼叫鏈及測試定位即可。
-- 先寫下不能變的可觀察行為。除了回傳值，依實際程式核對順序、錯誤、狀態與副作用次序、公開介面；非同步時核對取消和競態。只承諾已能檢查的範圍。
+- If asked for analysis or recommendations only, do not edit. If asked to refactor, stay within scope; do not install, deploy, push, or take other unauthorized actions.
+- Inspect the largest candidate first, but do not assume it should be split first. Pick a realistic follow-up change and ask where it belongs now and after the refactor. Keep logic that always changes together in the same place. A treemap is optional; entry points, call paths, and tests are enough to start.
+- Record the observable behavior that must stay the same. Where applicable, include result values and ordering, errors, public interfaces, state changes, side-effect order, cancellation, and races. Say which of these you can actually verify.
 
-## 2. 再拆一個責任
+## 2. Extract one responsibility
 
-- 先跑原有相關測試，保留結果和基準版本。欠缺測試時，先補能描述現行行為的案例；有既有失敗要留紀錄，不把它混成重構改善。無法跑基準就明說，不宣稱已驗證等價。
-- 以清楚的輸入、輸出抽出一個具名責任，有需要才保留一個易讀的流程入口。不要為縮行數製造過度包裝、共享可變狀態或跨層跳轉。公開介面、輸出、錯誤與副作用保持原樣；實際發現錯誤就另列，不在重構中偷偷修。
-- 一小批改動後，重跑相同測試。能比對時，拿相同輸入比較前後完整輸出、錯誤或外部動作；選至少一個容易被重構破壞的邊界。沒驗的行為、環境或平台明列；有新失敗先查因，不放寬斷言、不刪測試、不把失敗寫成通過。
+- Run relevant existing tests against the starting version and keep the results. If coverage is missing, add characterization checks before changing behavior-sensitive code. Record pre-existing failures separately. If a baseline cannot be run, do not claim verified equivalence.
+- Extract one named responsibility with clear inputs and outputs. Keep a readable coordinator where it helps. Avoid wrapper chains, shared mutable state, and indirection added for the sake of shorter files. Preserve observable behavior; report bugs separately rather than fixing them silently.
+- After a small change, rerun the same tests. Where possible, compare complete outputs, errors, and effects for identical inputs. Include at least one boundary case likely to break. Investigate any new failure; do not weaken assertions or delete tests to make the refactor pass. State what was not checked.
 
-## 3. 交付
+## 3. Report the evidence
 
-列出入口行數、這次所涉實作範圍總行數（同口徑、測試另列）、新增／修改檔案、驗證結果和未驗範圍。可用一個後續修改情境展示責任是否真的集中；如果只有模擬就說是模擬，不捏造真實任務的省時數字。
+Give entry-point line count, total implementation line count for the same scope, changed files, test results, and unverified areas. Count tests separately. If useful, show where a realistic follow-up change would go. Label a simulated change as such; do not invent measured time savings.
 
-[用一段公開範例走完流程](references/walkthrough.md)；只有需要示範時才讀，不需安裝其他工具或把專案資料傳出去。
+The optional [walkthrough](references/walkthrough.md) demonstrates the workflow without installing tools or uploading project data.
+
+## 繁中摘要
+
+只要分析就不改檔。先列不能變的行為並跑基準，再拆一個責任，用同一批輸入與測試核對。交付時分開報入口與實作總行數，也要列出沒驗的範圍。

@@ -1,9 +1,13 @@
-# 範例：保留明細順序的分組結算
+# Walkthrough: Order Summary
 
-公開案例放在同一份發行包的 examples/order-summary。若只安裝 Skill 資料夾未拿到 examples，可以略過以下操作；不影響工作流程。
+The release contains an optional example under `examples/order-summary`. If you installed only the Skill folder, skip the example; the Skill still works.
 
-先看 before.mjs 的公開函式 summarize。輸入中的品項按第一次有效出現的順序輸出；允許金額 0 或負整數；空白鍵、非整數與不完整項目略過；不修改輸入；各呼叫的狀態獨立；非陣列輸入拋出 TypeError。這些是範例的規則，不是通則。
+1. Read `before.mjs`. The public `summarize` function returns entries in the order each valid key first appears. Matching is case-sensitive. Zero and negative integers are accepted. Invalid entries are skipped. The input stays unchanged, calls are independent, and a non-array throws a `TypeError`. These rules belong to this example.
+2. Read `after.mjs`. The entry point coordinates the work. Named helpers handle input validation and aggregation. Do not sort the keys, discard negative amounts, or normalize case as part of the refactor.
+3. From the repo root run `node examples/order-summary/verify.mjs`. It compares the two versions, reports entry-point and implementation line counts, and does not write files or access the network.
 
-再看 after.mjs。入口只負責依序過濾、累加、輸出結果，格式與加總分給具名函式。不要順便把鍵排序、移除負值或做大小寫折疊。以 node examples/order-summary/verify.mjs 重跑，程式會列出同口徑的入口行數和實作總行數；它不會修改檔案，也不會連網。
+For a hypothetical follow-up, change `readEntry` to revise input validation or `accumulate` to revise aggregation. This shows where a change would go; it does not measure the time to complete a real follow-up.
 
-若下一張工單只改「怎麼判定一筆輸入有效」，先看 readEntry；若改「統計什麼」，先看 accumulate。這是定位示範，不是後續工單實測。
+## 繁中摘要
+
+以分組結算示範：先確認原本的出現順序、負值和錯誤規則，再拆成入口、輸入判定與分組統計。從 repo 根目錄跑驗證，對照前後輸出。

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 428" role="img" aria-labelledby="heading details"><title id="heading">A shorter entry point is not less total code</title><desc id="details">Anonymized layout case | Boxes show responsibilities, not line-count scale</desc>
+<rect width="960" height="428" rx="24" fill="#eef4f7"/>
+<g font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif">
+<text x="34" y="51" font-size="31" font-weight="700" fill="#14263b">A shorter entry point is not less total code</text>
+<text x="35" y="79" font-size="16" fill="#465569">Anonymized layout case | Boxes show responsibilities, not line-count scale</text><rect x="35" y="104" width="432" height="267" rx="15" fill="#ffffff" stroke="#c2cfe0"/>
+<text x="53" y="136" font-size="17" font-weight="700" fill="#3d536e">Before</text>
+<text x="53" y="176" font-size="30" font-weight="700" fill="#14263b">1,097-line entry point</text>
+<text x="53" y="207" font-size="16" fill="#465569">Multiple responsibilities in one file</text><rect x="53" y="224" width="396" height="34" rx="7" fill="#e8eef6"/><text x="65" y="247" font-size="16" fill="#334862">Input preparation, layout, post-processing</text><rect x="493" y="104" width="432" height="267" rx="15" fill="#ffffff" stroke="#8bbdb4"/>
+<text x="511" y="136" font-size="17" font-weight="700" fill="#087064">After</text>
+<text x="511" y="176" font-size="30" font-weight="700" fill="#14263b">60-line entry point</text>
+<text x="511" y="207" font-size="16" fill="#465569">1,263 lines of implementation in total</text><rect x="511" y="224" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="247" font-size="16" fill="#11594f">Input preparation: shape the data</text><rect x="511" y="267" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="290" font-size="16" fill="#11594f">Layout: calculate positions</text><rect x="511" y="310" width="396" height="34" rx="7" fill="#dfefea"/><text x="523" y="333" font-size="16" fill="#11594f">Post-processing: shape the results</text><text x="35" y="403" font-size="15" fill="#465569">Entry and implementation counts differ; full historical regression tests were not rerun.</text></g></svg>
